@@ -1,6 +1,7 @@
 package fp.dam.java;
 
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -37,14 +38,76 @@ public class Main {
 	}
 	
 	public static Long m3a(int [][] m) {
-		
-		return null;
+		if (m.length < 3)
+			return null;
+		int columnas = m[0].length;
+		if (columnas < 3)
+			return null;
+		for (int i=1; i<m.length; i++)
+			if (m[i].length != columnas)
+				return null;
+		long max = Integer.MIN_VALUE;
+		for (int i=0; i<=m.length-3; i++)
+			for (int j=0; j<=m[i].length-3; j++) {
+				long suma = 0;
+				for (int k=i; k<i+3; k++)
+					for (int l=j; l<j+3; l++)
+						suma += m[k][l];
+				if (suma > max)
+					max = suma;
+			}
+		return max;
 	}
 	
+	private static Random r = new Random();
+	
 	public static int[][] m3b(int tipo) {
-		int[][] tablero = null;
-		
+		if (tipo < 1 || tipo > 3)
+			return null;
+		int minas = tipo == 1 ? 10 : (tipo == 2 ? 40 : 99);
+		int fil = tipo == 1 ? 8 : 16;
+		int col = tipo == 1 ? 8 : (tipo == 2 ? 16 : 30);
+		int[][] tablero = new int[fil][col];
+		while (minas > 0) {
+			int f, c;
+			do {
+				f = r.nextInt(fil);
+				c = r.nextInt(col);
+			} while (tablero[f][c] == -1);
+			tablero[f][c] = -1;
+			minas--;
+			for (int i=f-1; i<=f+1; i++)
+				for (int j=c-1; j<=c+1; j++)
+					if (i>=0 && i<tablero.length && j>=0 && j<tablero[i].length && tablero[i][j] != -1)
+						tablero[i][j]++;
+		}
 		return tablero;		
 	}
+	
+//	public static int[][] m3b(int tipo) {
+//		if (tipo < 1 || tipo > 3)
+//			return null;
+//		int minas = tipo == 1 ? 10 : (tipo == 2 ? 40 : 99);
+//		int fil = tipo == 1 ? 8 : 16;
+//		int col = tipo == 1 ? 8 : (tipo == 2 ? 16 : 30);
+//		int[][] tablero = new int[fil][col];
+//		while (minas > 0) {
+//			int f, c;
+//			do {
+//				f = r.nextInt(fil);
+//				c = r.nextInt(col);
+//			} while (tablero[f][c] == -1);
+//			tablero[f][c] = -1;
+//			minas--;
+//			for (int i=f-1; i<=f+1; i++)
+//				for (int j=c-1; j<=c+1; j++)
+//				try {
+//					if (tablero[i][j] != -1)
+//						tablero[i][j]++;
+//				} catch (ArrayIndexOutOfBoundsException e) {
+//				}
+//		}
+//		return tablero;		
+//	}
 	
 }
